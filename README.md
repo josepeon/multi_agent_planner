@@ -280,7 +280,7 @@ multi_agent_planner/
 
 | Provider | Cost | Models | Auto-Fallback |
 |----------|------|--------|---------------|
-| **Groq** |  FREE | llama-3.3-70b-versatile | → llama-3.1-8b-instant → gemma2-9b-it |
+| **Groq** |  FREE | openai/gpt-oss-120b | → openai/gpt-oss-20b |
 | **Gemini** |  FREE tier | gemini-2.0-flash | - |
 | **Ollama** |  FREE (local) | llama3.2, codellama | - |
 | **OpenAI** |  Paid | gpt-4o, gpt-4 | - |
@@ -318,7 +318,7 @@ client = get_llm_client()  # Uses default from .env
 response = client.chat("Write a hello world")
 
 # Specify provider
-client = get_llm_client(provider="groq", model="llama-3.3-70b-versatile")
+client = get_llm_client(provider="groq", model="openai/gpt-oss-120b")
 ```
 
 ### Sandboxed Execution

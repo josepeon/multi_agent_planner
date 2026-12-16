@@ -73,9 +73,9 @@ _MAP_EXTRA_PRICES: dict[tuple[str, str], ModelPrice] = {
     ("openrouter", "meta-llama/llama-3.3-70b-instruct"): ModelPrice(0.59, 0.79),
     # GPT-4 (SIA only includes 4o and 4o-mini)
     ("openai", "gpt-4"): ModelPrice(30.0, 60.0),
-    # Groq fallback models SIA already prices, but list explicitly for clarity
-    ("groq", "gemma2-9b-it"): ModelPrice(0.0, 0.0),
-    ("groq", "mixtral-8x7b-32768"): ModelPrice(0.0, 0.0),
+    # Groq: free tier
+    ("groq", "openai/gpt-oss-120b"): ModelPrice(0.0, 0.0),
+    ("groq", "openai/gpt-oss-20b"): ModelPrice(0.0, 0.0),
 }
 
 for (provider, model), price in _MAP_EXTRA_PRICES.items():

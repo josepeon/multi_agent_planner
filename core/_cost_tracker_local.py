@@ -64,10 +64,8 @@ class ModelPrice:
 
 _DEFAULT_PRICES: dict[tuple[str, str], ModelPrice] = {
     # Groq: free tier
-    ("groq", "llama-3.3-70b-versatile"): ModelPrice(0.0, 0.0),
-    ("groq", "llama-3.1-8b-instant"): ModelPrice(0.0, 0.0),
-    ("groq", "gemma2-9b-it"): ModelPrice(0.0, 0.0),
-    ("groq", "mixtral-8x7b-32768"): ModelPrice(0.0, 0.0),
+    ("groq", "openai/gpt-oss-120b"): ModelPrice(0.0, 0.0),
+    ("groq", "openai/gpt-oss-20b"): ModelPrice(0.0, 0.0),
     # OpenAI
     ("openai", "gpt-4o"): ModelPrice(2.5, 10.0),
     ("openai", "gpt-4o-mini"): ModelPrice(0.15, 0.6),

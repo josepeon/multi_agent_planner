@@ -27,9 +27,9 @@ def _reset_router():
 
 class TestParse:
     def test_provider_slash_model(self):
-        c = _parse_model_string("groq/llama-3.3-70b-versatile")
+        c = _parse_model_string("groq/openai/gpt-oss-120b")
         assert c.provider == "groq"
-        assert c.model == "llama-3.3-70b-versatile"
+        assert c.model == "openai/gpt-oss-120b"
 
     def test_model_only(self):
         c = _parse_model_string("gpt-4o")
@@ -52,14 +52,14 @@ class TestYamlLoader:
         path = tmp_path / "r.yml"
         path.write_text(
             "# comment\n"
-            "planner: groq/llama-3.3-70b-versatile\n"
-            "critic: groq/llama-3.1-8b-instant\n"
+            "planner: groq/openai/gpt-oss-120b\n"
+            "critic: groq/openai/gpt-oss-20b\n"
             "\n"
             "documenter: gpt-4o-mini\n"
         )
         routes = _read_yaml_routes(str(path))
-        assert routes["planner"].model == "llama-3.3-70b-versatile"
-        assert routes["critic"].model == "llama-3.1-8b-instant"
+        assert routes["planner"].model == "openai/gpt-oss-120b"
+        assert routes["critic"].model == "openai/gpt-oss-20b"
         assert routes["documenter"].provider is None
         assert routes["documenter"].model == "gpt-4o-mini"
 
@@ -149,10 +149,10 @@ class TestGetLlmClientWithRole:
                 return ""
 
         monkeypatch.setitem(llm_provider.PROVIDERS, "groq", StubClient)
-        monkeypatch.setenv("MODEL_FOR_documenter", "groq/llama-3.1-8b-instant")
+        monkeypatch.setenv("MODEL_FOR_documenter", "groq/openai/gpt-oss-20b")
 
         llm_provider.get_llm_client(role="documenter")
-        assert captured["model"] == "llama-3.1-8b-instant"
+        assert captured["model"] == "openai/gpt-oss-20b"
         assert captured["provider"] == "groq"
 
     def test_explicit_model_wins_over_role(self, monkeypatch):
@@ -188,14 +188,14 @@ class TestSchemeParsing:
     def test_plain_slash_form_still_works(self):
         from core.model_router import _parse_model_string
 
-        choice = _parse_model_string("groq/llama-3.3-70b-versatile")
+        choice = _parse_model_string("groq/openai/gpt-oss-120b")
         assert choice.provider == "groq"
-        assert choice.model == "llama-3.3-70b-versatile"
+        assert choice.model == "openai/gpt-oss-120b"
 
     def test_inline_comment_stripped_from_yaml_value(self, tmp_path):
         from core.model_router import _read_yaml_routes
 
         cfg = tmp_path / "routes.yml"
-        cfg.write_text("planner: groq/llama-3.3-70b-versatile  # the fast one\n")
+        cfg.write_text("planner: groq/openai/gpt-oss-120b  # the fast one\n")
         routes = _read_yaml_routes(str(cfg))
-        assert routes["planner"].model == "llama-3.3-70b-versatile"
+        assert routes["planner"].model == "openai/gpt-oss-120b"

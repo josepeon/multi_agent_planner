@@ -46,7 +46,7 @@ class TestInteractionLog:
         record(
             role="planner",
             provider="groq",
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             system_message="you are a planner",
             user_message="build a calculator",
             response="1. data class\n2. operations",

@@ -90,7 +90,7 @@ class LLMConfig:
     # Default models per provider
     DEFAULT_MODELS: dict[str, str] = field(
         default_factory=lambda: {
-            "groq": "llama-3.3-70b-versatile",
+            "groq": "openai/gpt-oss-120b",
             "gemini": "gemini-2.0-flash-exp",
             "ollama": "llama3.2",
             "openai": "gpt-4o",
@@ -100,7 +100,7 @@ class LLMConfig:
 
     def __post_init__(self):
         if self.model is None:
-            self.model = self.DEFAULT_MODELS.get(self.provider, "llama-3.3-70b-versatile")
+            self.model = self.DEFAULT_MODELS.get(self.provider, "openai/gpt-oss-120b")
 
 
 class BaseLLMClient(ABC):
@@ -209,11 +209,11 @@ class GroqClient(BaseLLMClient):
     """
     Groq API client - FREE and FAST!
 
-    Models available (with separate rate limits):
-    - llama-3.3-70b-versatile (best quality) - 100k TPD
-    - llama-3.1-8b-instant (fastest) - 500k TPD
-    - mixtral-8x7b-32768 (good for long context) - 500k TPD
-    - gemma2-9b-it (good alternative) - 500k TPD
+    Models used (each has its own rate limit):
+    - openai/gpt-oss-120b (best quality)
+    - openai/gpt-oss-20b (fastest)
+
+    Groq has retired the Llama 3.x, Gemma 2 and Mixtral models used before.
 
     Auto-fallback: When primary model hits rate limit, automatically
     switches to fallback models with higher limits.
@@ -223,9 +223,7 @@ class GroqClient(BaseLLMClient):
 
     # Fallback order: if primary model hits rate limit, try these
     FALLBACK_MODELS = [
-        "llama-3.1-8b-instant",  # 500k TPD, very fast
-        "gemma2-9b-it",  # 500k TPD, good quality
-        "mixtral-8x7b-32768",  # 500k TPD, long context
+        "openai/gpt-oss-20b",
     ]
 
     # How long a rate-limited model stays benched before being retried.
@@ -274,6 +272,10 @@ class GroqClient(BaseLLMClient):
         # All models rate limited, try primary anyway
         return self.primary_model
 
+    def _reasoning_options(self) -> dict[str, str]:
+        """gpt-oss reasons before answering, and that counts against max_tokens."""
+        return {"reasoning_effort": "low"} if "gpt-oss" in (self.current_model or "") else {}
+
     def chat(
         self,
         user_message: str,
@@ -308,9 +310,10 @@ class GroqClient(BaseLLMClient):
                     messages=messages,
                     temperature=temperature,
                     max_tokens=max_tokens,
+                    **self._reasoning_options(),
                 )
                 usage = getattr(response, "usage", None)
-                content = response.choices[0].message.content.strip()
+                content = (response.choices[0].message.content or "").strip()
                 pt = getattr(usage, "prompt_tokens", 0) or 0 if usage else 0
                 ct = getattr(usage, "completion_tokens", 0) or 0 if usage else 0
                 # Record even usage-less responses so the call count stays honest

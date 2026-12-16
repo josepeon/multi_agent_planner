@@ -195,12 +195,12 @@ Different agents need different model capabilities. Planner needs reasoning (Lla
 
 ```yaml
 # config/model_routing.yml
-planner: groq/llama-3.3-70b-versatile
-architect: groq/llama-3.3-70b-versatile
-developer: groq/llama-3.3-70b-versatile
-critic: groq/llama-3.1-8b-instant
-test_generator: groq/llama-3.3-70b-versatile
-documenter: groq/llama-3.1-8b-instant
+planner: groq/openai/gpt-oss-120b
+architect: groq/openai/gpt-oss-120b
+developer: groq/openai/gpt-oss-120b
+critic: groq/openai/gpt-oss-20b
+test_generator: groq/openai/gpt-oss-120b
+documenter: groq/openai/gpt-oss-20b
 ```
 
 **Effort:** Small (1 day).

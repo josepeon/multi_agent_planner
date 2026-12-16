@@ -383,7 +383,7 @@ class TestLLMConfig:
 
         config = LLMConfig()
         assert config.provider == "groq"
-        assert config.model == "llama-3.3-70b-versatile"
+        assert config.model == "openai/gpt-oss-120b"
         assert config.temperature == 0.3
 
     def test_custom_provider(self):

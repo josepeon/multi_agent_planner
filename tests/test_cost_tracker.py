@@ -47,7 +47,7 @@ class TestPricing:
         assert price.input_per_mtok > 0
 
     def test_groq_priced_at_zero(self):
-        price = get_price("groq", "llama-3.3-70b-versatile")
+        price = get_price("groq", "openai/gpt-oss-120b")
         assert price is not None
         assert price.input_per_mtok == 0.0
 
@@ -80,9 +80,9 @@ class TestRecording:
 
     def test_attribute_context(self):
         with attribute("planner"):
-            record_usage("groq", "llama-3.3-70b-versatile", 100, 50)
+            record_usage("groq", "openai/gpt-oss-120b", 100, 50)
         with attribute("developer"):
-            record_usage("groq", "llama-3.3-70b-versatile", 200, 75)
+            record_usage("groq", "openai/gpt-oss-120b", 200, 75)
 
         by_agent = get_tracker().by_agent()
         assert by_agent["planner"].calls == 1
@@ -93,7 +93,7 @@ class TestRecording:
     def test_nested_attribution_innermost_wins(self):
         with attribute("outer"):
             with attribute("inner"):
-                record_usage("groq", "llama-3.3-70b-versatile", 10, 5)
+                record_usage("groq", "openai/gpt-oss-120b", 10, 5)
 
         by_agent = get_tracker().by_agent()
         assert "inner" in by_agent
@@ -108,11 +108,11 @@ class TestRecording:
     def test_by_model_aggregates(self):
         record_usage("openai", "gpt-4o", 100, 100)
         record_usage("openai", "gpt-4o", 200, 100)
-        record_usage("groq", "llama-3.3-70b-versatile", 500, 200)
+        record_usage("groq", "openai/gpt-oss-120b", 500, 200)
 
         by_model = get_tracker().by_model()
         assert "openai/gpt-4o" in by_model
-        assert "groq/llama-3.3-70b-versatile" in by_model
+        assert "groq/openai/gpt-oss-120b" in by_model
         assert by_model["openai/gpt-4o"].calls == 2
         assert by_model["openai/gpt-4o"].prompt_tokens == 300
 
@@ -173,7 +173,7 @@ class TestReporting:
 
     def test_to_dict_round_trip(self):
         with attribute("critic"):
-            record_usage("groq", "llama-3.3-70b-versatile", 50, 25)
+            record_usage("groq", "openai/gpt-oss-120b", 50, 25)
 
         snap = to_dict()
         assert snap["total"]["calls"] == 1
@@ -195,7 +195,7 @@ class TestThreadSafety:
     def test_concurrent_records(self):
         def worker():
             for _ in range(50):
-                record_usage("groq", "llama-3.3-70b-versatile", 10, 5)
+                record_usage("groq", "openai/gpt-oss-120b", 10, 5)
 
         threads = [threading.Thread(target=worker) for _ in range(8)]
         for t in threads:

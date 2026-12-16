@@ -41,15 +41,15 @@ class ModelChoice:
 
 # Hardcoded defaults. None for provider means "use LLM_PROVIDER env".
 _BUILTIN_DEFAULTS: dict[str, ModelChoice] = {
-    "planner": ModelChoice(provider=None, model="llama-3.3-70b-versatile"),
-    "architect": ModelChoice(provider=None, model="llama-3.3-70b-versatile"),
-    "developer": ModelChoice(provider=None, model="llama-3.3-70b-versatile"),
-    "critic": ModelChoice(provider=None, model="llama-3.1-8b-instant"),
-    "qa": ModelChoice(provider=None, model="llama-3.1-8b-instant"),
-    "integrator": ModelChoice(provider=None, model="llama-3.3-70b-versatile"),
-    "test_generator": ModelChoice(provider=None, model="llama-3.3-70b-versatile"),
-    "documenter": ModelChoice(provider=None, model="llama-3.1-8b-instant"),
-    "researcher": ModelChoice(provider=None, model="llama-3.1-8b-instant"),
+    "planner": ModelChoice(provider=None, model="openai/gpt-oss-120b"),
+    "architect": ModelChoice(provider=None, model="openai/gpt-oss-120b"),
+    "developer": ModelChoice(provider=None, model="openai/gpt-oss-120b"),
+    "critic": ModelChoice(provider=None, model="openai/gpt-oss-20b"),
+    "qa": ModelChoice(provider=None, model="openai/gpt-oss-20b"),
+    "integrator": ModelChoice(provider=None, model="openai/gpt-oss-120b"),
+    "test_generator": ModelChoice(provider=None, model="openai/gpt-oss-120b"),
+    "documenter": ModelChoice(provider=None, model="openai/gpt-oss-20b"),
+    "researcher": ModelChoice(provider=None, model="openai/gpt-oss-20b"),
 }
 
 
@@ -72,8 +72,8 @@ def _read_yaml_routes(path: str) -> dict[str, ModelChoice]:
     """Minimal YAML reader — only flat ``role: model`` mappings.
 
     We avoid pulling in PyYAML for a config this simple. Format:
-        planner: groq/llama-3.3-70b-versatile
-        critic: groq/llama-3.1-8b-instant
+        planner: groq/openai/gpt-oss-120b
+        critic: groq/openai/gpt-oss-20b
         # comments allowed
     """
     routes: dict[str, ModelChoice] = {}
